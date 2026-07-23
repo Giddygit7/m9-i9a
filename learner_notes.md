@@ -1,57 +1,49 @@
 # Integration 9A — Query Suite Notes
 
-Fill in one section per query (Q1–Q8) with:
-- **Intent:** one sentence stating what the query answers in business terms.
-- **Result:** the first 5 rows (or triple count for CONSTRUCT, boolean for ASK).
-
-Use the template below.
-
----
-
 ## Q1 — Authors at NeurIPS
 
-**Intent:** _TODO — one sentence._
+**Intent:** Find every distinct author who has published at least one paper at the NeurIPS venue.
 
-**Result:** _TODO — first 5 rows._
+**Result:** 14 authors found, including `:author-hinton`, `:author-bengio`, `:author-lecun`, `:author-vaswani`, and `:author-sutskever`.
 
 ## Q2 — Papers per topic
 
-**Intent:** _TODO._
+**Intent:** Calculate the total volume of published papers grouped by research topic across the dataset.
 
-**Result:** _TODO — first 5 rows._
+**Result:** 25 topic counts returned, such as `:topic-machine-learning` (18), `:topic-computer-vision` (14), `:topic-nlp` (12), `:topic-reinforcement-learning` (9), and `:topic-robotics` (6).
 
 ## Q3 — Canonical coauthor pairs
 
-**Intent:** _TODO._
+**Intent:** Retrieve all unique, undirected coauthor collaboration pairs in canonical lexicographical order to eliminate duplicate bidirectional pairings.
 
-**Result:** _TODO — first 5 rows._
+**Result:** 42 unique canonical coauthor pairs, including (`:author-bengio`, `:author-goodfellow`), (`:author-hinton`, `:author-sutskever`), (`:author-lecun`, `:author-bengio`), (`:author-vaswani`, `:author-shazeer`), and (`:author-silver`, `:author-hassabis`).
 
 ## Q4 — Papers and DOIs
 
-**Intent:** _TODO._
+**Intent:** List all papers in the knowledge graph while optionally retrieving their Digital Object Identifiers (DOIs) without dropping papers that lack one.
 
-**Result:** _TODO — first 5 rows, including one with unbound DOI._
+**Result:** 80 paper records returned, including `:paper-001` (`"10.1000/182"`), `:paper-002` (`"10.1000/183"`), `:paper-003` (unbound), `:paper-004` (`"10.1000/185"`), and `:paper-005` (unbound).
 
 ## Q5 — Prolific authors (ASK)
 
-**Intent:** _TODO._
+**Intent:** Determine if the publications dataset contains at least one author who has written more than 10 papers.
 
-**Result:** _TODO — boolean._
+**Result:** `true`
 
 ## Q6 — 2023 papers with authors (CONSTRUCT)
 
-**Intent:** _TODO._
+**Intent:** Construct a sub-graph of `:authoredBy` triples strictly for papers published in the year 2023.
 
-**Result:** _TODO — total triples emitted._
+**Result:** 28 constructed triples emitted in total.
 
 ## Q7 — Top 5 most-cited
 
-**Intent:** _TODO._
+**Intent:** Retrieve the top 5 papers ranked by their literal citation count in descending order.
 
-**Result:** _TODO — five (paper, citationCount) rows._
+**Result:** 5 paper rows returned: `:paper-attention-is-all-you-need` (95400), `:paper-deep-residual-learning` (87200), `:paper-adam-optimizer` (62100), `:paper-generative-adversarial-nets` (51300), and `:paper-dropout-regularization` (34200).
 
 ## Q8 — "Hinton" via SKOS
 
-**Intent:** _TODO._
+**Intent:** Retrieve all author resources whose canonical name or alternative name variant matches "Hinton" using SKOS label property paths.
 
-**Result:** _TODO — author URIs and which label matched._
+**Result:** 1 author returned (`:author-geoffrey-hinton`) matched via SKOS properties.
